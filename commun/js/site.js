@@ -48,7 +48,7 @@
       var s = SECTIONS.filter(function (x) { return x.n === n; })[0];
       if (!s) return;
       var titre = commune || (s.communes.length === 1 ? s.communes[0] : s.nom);
-      var sous = (commune && commune !== s.nom) || s.communes.length > 1 ? "Section " + s.nom : "Section n° " + s.n;
+      var sous = (commune && commune !== s.nom) || s.communes.length > 1 ? "Section " + s.nom : "Section " + s.nom;
       if (!commune && s.communes.length > 1) sous = s.communes.join(", ");
       bulle.querySelector("[data-b-titre]").textContent = titre;
       bulle.querySelector("[data-b-sous]").textContent = sous;
@@ -97,7 +97,7 @@
       if (form) form.hidden = true;
       if (fiche) {
         fiche.hidden = false;
-        fiche.querySelector("[data-f-num]").textContent = "Section n° " + s.n;
+        fiche.querySelector("[data-f-num]").textContent = "La section";
         fiche.querySelector("[data-f-nom]").textContent = s.nom;
         fiche.querySelector("[data-f-communes]").textContent = s.communes.length > 1 ? "Communes : " + s.communes.join(", ") : "Commune : " + s.communes[0];
         fiche.querySelector("[data-f-sec]").textContent = s.secretaire;
@@ -128,7 +128,6 @@
         b.className = "carte__pin";
         b.style.left = s.x + "%";
         b.style.top = s.y + "%";
-        b.textContent = s.n;
         b.setAttribute("data-s", s.n);
         b.setAttribute("aria-label", "Section " + s.nom);
         b.setAttribute("aria-pressed", "false");
